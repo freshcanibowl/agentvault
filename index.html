@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentVault — On-chain spending guard for AI agents on Gno.land</title>
+<style>
+  :root { --bg:#0b0f1a; --card:#131a2b; --accent:#5b8cff; --ok:#2ecc71; --warn:#e74c3c; --text:#e8ecf5; --muted:#8a94ad; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,sans-serif; line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:48px 24px; }
+  header { text-align:center; padding:48px 0; }
+  .shield { font-size:64px; }
+  h1 { font-size:44px; margin:16px 0 8px; letter-spacing:-1px; }
+  h1 span { color:var(--accent); }
+  .tagline { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto; }
+  .badges { margin-top:24px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+  .badge { background:var(--card); border:1px solid #232d45; border-radius:20px; padding:6px 16px; font-size:13px; color:var(--muted); }
+  .badge b { color:var(--text); font-weight:600; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin:40px 0; }
+  .card { background:var(--card); border:1px solid #232d45; border-radius:14px; padding:22px; }
+  .card h2 { font-size:17px; margin-bottom:10px; }
+  .card p { color:var(--muted); font-size:14px; }
+  .card code { color:var(--accent); font-size:13px; }
+  pre { background:#0d1220; border:1px solid #232d45; border-radius:10px; padding:16px; overflow-x:auto; font-size:13px; margin:12px 0; color:#c6d2ee; }
+  .cta { display:flex; gap:14px; justify-content:center; margin:36px 0; flex-wrap:wrap; }
+  .btn { padding:13px 28px; border-radius:10px; font-weight:600; text-decoration:none; font-size:15px; transition:.15s; }
+  .btn-primary { background:var(--accent); color:#fff; }
+  .btn-primary:hover { filter:brightness(1.15); }
+  .btn-ghost { border:1px solid #2c3854; color:var(--text); }
+  .btn-ghost:hover { background:var(--card); }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+  th,td { text-align:left; padding:10px 14px; border-bottom:1px solid #232d45; }
+  th { color:var(--muted); font-weight:600; }
+  footer { text-align:center; color:var(--muted); font-size:13px; padding:32px 0; }
+  footer a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="shield">🛡️</div>
+    <h1>Agent<span>Vault</span></h1>
+    <p class="tagline">An on-chain spending guard for AI agents on Gno.land. Give your agent a wallet — mathematically capped, enforced by the chain, not by the agent's good behavior.</p>
+    <div class="badges">
+      <span class="badge">Chain <b>gnoland-1</b></span>
+      <span class="badge">Language <b>Gno (interpreted Go)</b></span>
+      <span class="badge">Size <b>~120 lines, zero deps</b></span>
+      <span class="badge">License <b>MIT</b></span>
+    </div>
+  </header>
+
+  <div class="cta">
+    <a class="btn btn-primary" href="https://github.com/freshcanibowl/agentvault">View Source on GitHub</a>
+    <a class="btn btn-ghost" id="realm-link" href="https://gno.land">Open the Realm on gnoweb ↗</a>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>🎯 The Problem</h2>
+      <p>Give an AI agent a raw wallet and a prompt injection, loop bug, or hallucinated merchant can drain it in seconds. Existing vaults are either too rigid (pure whitelists) or too dangerous (unlimited approvals).</p>
+    </div>
+    <div class="card">
+      <h2>🪣 O(1) Token Bucket</h2>
+      <p>The daily budget refills <b>linearly by the second</b> (<code>capacity / 86400</code>). No midnight boundary exploit, no timestamp arrays, constant gas. Two integers enforce the entire policy.</p>
+    </div>
+    <div class="card">
+      <h2>🚨 Kill Switch</h2>
+      <p><code>SetPaused(true)</code> freezes all agent spending in one call. Only the owner can change policy — the agent can never touch its own guardrails.</p>
+    </div>
+    <div class="card">
+      <h2>📜 chain.Emit Audit</h2>
+      <p>Every spend, deposit, pause, and config change emits an on-chain event. Zero state bloat, indexable by explorers.</p>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>Function</th><th>Who</th><th>What it does</th></tr>
+    <tr><td><code>Configure</code></td><td>Owner</td><td>Bind agent address, per-tx cap, daily bucket. Attach ugnot to fund.</td></tr>
+    <tr><td><code>Deposit</code></td><td>Anyone</td><td>Fund the vault by attaching ugnot.</td></tr>
+    <tr><td><code>Spend</code></td><td>Agent</td><td>Validated payout — aborts over caps, emits <code>AgentSpend</code>.</td></tr>
+    <tr><td><code>SetPaused</code></td><td>Owner</td><td>Emergency freeze / resume.</td></tr>
+    <tr><td><code>Withdraw</code></td><td>Owner</td><td>Pull funds out at any time.</td></tr>
+    <tr><td><code>Render</code></td><td>Public</td><td>Live dashboard on gnoweb — balance, bucket, status.</td></tr>
+  </table>
+
+  <pre>Worst-case loss = exactly one bucket's capacity, even under total agent compromise.</pre>
+
+  <footer>
+    Built for the Gnome Tavern hackathon on Gno.land ·
+    <a href="https://github.com/freshcanibowl/agentvault">github.com/freshcanibowl/agentvault</a>
+  </footer>
+</div>
+<script>
+  // Fill the realm link when the on-chain path is confirmed.
+  const REALM = "https://gno.land/r/REPLACE_ADDRESS/agentvault";
+  const el = document.getElementById("realm-link");
+  if (!REALM.includes("REPLACE")) { el.href = REALM; el.textContent = "Open the Realm on gnoweb ↗"; }
+</script>
+</body>
+</html>

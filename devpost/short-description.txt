@@ -1,0 +1,13 @@
+Short description (for DoraHacks BUIDL):
+
+AgentVault is an on-chain spending guard for AI agents on Gno.land. You deploy a vault realm, fund it, and hand its address to your AI agent. The agent can pay for APIs and compute on-chain, but an O(1) token-bucket CapGuard policy mathematically caps its blast radius: per-transaction caps, a smoothly-refilling daily budget, a kill switch, and an on-chain audit trail — all enforced by the chain, not by the agent's own good behavior. Worst-case loss is exactly one bucket's capacity, even under total agent compromise via prompt injection.
+
+Live deployment (Gno.land testnet onyx-1):
+https://gnoweb.onyx.testnets.gno.land/r/g1ye3g80l6h3xzhh0jsn3d7als50anehzt83y9yr/agentvault
+
+Mainnet realm/package path:
+gno.land/r/g1ye3g80l6h3xzhh0jsn3d7als50anehzt83y9yr/agentvault
+(deploying to gnoland-1 mainnet — see Details for the live mainnet link)
+
+Public repo: https://github.com/freshcanibowl/agentvault
+Landing page: https://agentvault-tpxv.onrender.com

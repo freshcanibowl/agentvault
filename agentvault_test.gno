@@ -26,7 +26,7 @@ func TestAgentVault(cur realm, t *testing.T) {
 	// realm identity, so credit the real package address that banker
 	// SendCoins resolves for the realm.
 	testing.IssueCoins(
-		chain.PackageAddress("gno.land/r/g1988gzrnrlma2fyj93sxcs8n5jesqjv8kj6qdqs/agentvault"),
+		chain.PackageAddress("gno.land/r/g1ye3g80l6h3xzhh0jsn3d7als50anehzt83y9yr/agentvault"),
 		chain.Coins{{Denom: "ugnot", Amount: 50000}},
 	)
 

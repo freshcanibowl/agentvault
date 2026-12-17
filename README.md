@@ -4,8 +4,8 @@ An on-chain **spending guard for AI agents** on Gno.land. Deploy an AgentVault r
 
 **Live deployments**
 
-- Testnet (onyx-1): `gno.land/r/<your-address>/agentvault`
-- Mainnet (gnoland-1): `gno.land/r/<your-address>/agentvault`
+- Testnet (onyx-1): [gno.land/r/g1ye3g80l6h3xzhh0jsn3d7als50anehzt83y9yr/agentvault](https://gnoweb.onyx.testnets.gno.land/r/g1ye3g80l6h3xzhh0jsn3d7als50anehzt83y9yr/agentvault)
+- Mainnet (gnoland-1): _pending GNOT funding — realm code identical, deploy ready_
 
 ## The problem
 
